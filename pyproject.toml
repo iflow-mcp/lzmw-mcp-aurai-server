@@ -1,5 +1,5 @@
 [project]
-name = "mcp-aurai-advisor"
+name = "iflow-mcp_LZMW-mcp-aurai-advisor"
 version = "2.2.0"
 description = "上级顾问 MCP 服务器 - 让本地AI获取远程AI指导"
 readme = "README.md"
@@ -26,7 +26,7 @@ dev = [
     "pytest-asyncio>=0.24.0",
     "pytest-cov>=5.0.0",
 ]
-all-dev = ["mcp-aurai-advisor[gui,dev]"]
+all-dev = ["iflow-mcp_LZMW-mcp-aurai-advisor[gui,dev]"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_aurai"]

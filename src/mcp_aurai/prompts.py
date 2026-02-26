@@ -47,6 +47,12 @@ def build_consult_prompt(
                 history_desc += f"**执行结果**: {turn['result']}\n"
             history_desc += "\n"
 
+    # 构建代码片段（修复f-string中的反斜杠问题）
+    code_block = ""
+    if code_snippet:
+        lang = context.get('language', 'python')
+        code_block = f"```{lang}\n{code_snippet}\n```"
+
     prompt = f"""# 你是上级AI顾问
 
 ## 角色
@@ -64,7 +70,7 @@ def build_consult_prompt(
 {chr(10).join(context_desc) if context_desc else "无"}
 
 ## 代码片段
-{f"```{context.get('language', 'python')}\n{code_snippet}\n```" if code_snippet else "无"}
+{code_block if code_snippet else "无"}
 
 ## 已尝试方案
 {attempts_made if attempts_made else "无"}
